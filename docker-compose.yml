@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: investment-dashboard-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: investment_dashboard
+      POSTGRES_USER: dashboard
+      POSTGRES_PASSWORD: dashboard_dev_only
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dashboard -d investment_dashboard"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:
